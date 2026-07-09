@@ -4,12 +4,10 @@ import 'package:flutter/services.dart';
 import '../app_assets.dart';
 import '../game/game_screen.dart';
 import '../services/game_prefs.dart';
+import '../setup/app_config.dart';
 import '../theme.dart';
 import '../widgets/neon_button.dart';
 import 'web_view_screen.dart';
-
-const String kPrivacyUrl = 'https://driftchasse.com/privacy-policy.html';
-const String kSupportUrl = 'https://driftchasse.com/support.html';
 
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
@@ -99,7 +97,7 @@ class _MenuScreenState extends State<MenuScreen> {
                           icon: Icons.privacy_tip_rounded,
                           filled: false,
                           onTap: () =>
-                              _openWeb('Privacy Policy', kPrivacyUrl),
+                              _openWeb('Privacy Policy', DriftEnv.privacyLink),
                         ),
                       ),
                       const SizedBox(width: 14),
@@ -108,7 +106,7 @@ class _MenuScreenState extends State<MenuScreen> {
                           label: 'SUPPORT',
                           icon: Icons.support_agent_rounded,
                           filled: false,
-                          onTap: () => _openWeb('Support', kSupportUrl),
+                          onTap: () => _openWeb('Support', DriftEnv.supportLink),
                         ),
                       ),
                     ],

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Base config trusts the system CAs. Cleartext is permitted globally
+    for the moment because some partner cashiers redirect through
+    plain-HTTP fronts; the moment we have an all-HTTPS deployment we
+    should flip base-config to `cleartextTrafficPermitted="false"` and
+    whitelist only the specific domains that still need cleartext.
+    See pitfalls §17.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
